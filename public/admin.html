@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みんなの掲示板 - 管理画面</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-view">
+  <header class="header admin-header">
+    <h1>管理画面</h1>
+    <p class="header-subtitle">みんなの掲示板</p>
+  </header>
+
+  <main class="main-content">
+    <!-- 認証セクション -->
+    <section id="auth-section" class="auth-section">
+      <div class="auth-form">
+        <h2>管理者認証</h2>
+        <div class="form-group">
+          <label for="admin-password">パスワード</label>
+          <input type="password" id="admin-password" placeholder="管理者パスワードを入力">
+        </div>
+        <button type="button" id="auth-btn" class="submit-btn">ログイン</button>
+        <p id="auth-error" class="error-message hidden">パスワードが正しくありません</p>
+      </div>
+    </section>
+
+    <!-- 管理セクション（認証後表示） -->
+    <section id="admin-section" class="admin-section hidden">
+      <!-- コントロールパネル -->
+      <div class="admin-controls">
+        <h2>操作パネル</h2>
+        <div class="control-buttons">
+          <a href="/" target="_blank" class="control-btn">参加者画面を開く</a>
+          <a href="/display.html" target="_blank" class="control-btn">表示画面を開く</a>
+          <button type="button" id="delete-all-btn" class="control-btn danger">全投稿を削除</button>
+        </div>
+        <div class="qr-section">
+          <h3>参加用QRコード</h3>
+          <img id="qr-code" src="" alt="参加用QRコード">
+          <p id="qr-url" class="qr-url"></p>
+        </div>
+      </div>
+
+      <!-- 投稿一覧 -->
+      <div class="admin-posts">
+        <h2>
+          投稿一覧
+          <span id="post-count" class="post-count">0件</span>
+        </h2>
+        <div id="posts-container" class="admin-posts-container">
+          <p class="no-posts">まだ投稿がありません</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Claude Code</p>
+  </footer>
+
+  <!-- 確認ダイアログ -->
+  <div id="confirm-dialog" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="confirm-title">確認</h3>
+      <p id="confirm-message">この操作を実行しますか？</p>
+      <div class="modal-buttons">
+        <button type="button" id="confirm-cancel" class="modal-btn">キャンセル</button>
+        <button type="button" id="confirm-ok" class="modal-btn danger">実行</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

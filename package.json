@@ -1,0 +1,22 @@
+{
+  "name": "mie-friends-bulletin-board",
+  "version": "1.0.0",
+  "description": "リアルタイム掲示板 - 三重県青年中央会講習会用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "bulletin-board",
+    "realtime",
+    "socket.io"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "qrcode": "^1.5.3"
+  }
+}

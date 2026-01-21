@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>みんなの掲示板</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="participant-view">
+  <header class="header">
+    <h1>みんなの掲示板</h1>
+    <p class="header-subtitle">三重県青年中央会 講習会</p>
+  </header>
+
+  <main class="main-content">
+    <!-- 投稿フォーム -->
+    <section class="post-form-section">
+      <div class="form-group">
+        <label for="nickname">ニックネーム</label>
+        <input
+          type="text"
+          id="nickname"
+          placeholder="未入力の場合は「匿名」になります"
+          maxlength="20"
+          autocomplete="off"
+        >
+      </div>
+      <div class="form-group">
+        <label for="content">投稿内容</label>
+        <textarea
+          id="content"
+          placeholder="感想や質問を書いてください（140文字まで）"
+          maxlength="140"
+          rows="3"
+        ></textarea>
+        <div class="char-counter"><span id="char-count">0</span>/140</div>
+      </div>
+      <button type="button" id="submit-btn" class="submit-btn">
+        投稿する
+      </button>
+    </section>
+
+    <!-- 投稿一覧 -->
+    <section class="posts-section">
+      <h2 class="section-title">みんなの投稿</h2>
+      <div id="posts-container" class="posts-container">
+        <p class="no-posts">まだ投稿がありません</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Claude Code</p>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みんなの掲示板 - 表示モード</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="display-view dark-mode">
+  <header class="display-header">
+    <div class="display-header-left">
+      <h1>みんなの掲示板</h1>
+      <p class="header-subtitle">三重県青年中央会 講習会</p>
+    </div>
+    <div class="display-header-right">
+      <div class="qr-container">
+        <img id="qr-code" src="" alt="参加用QRコード">
+        <p class="qr-label">スマホで参加</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="display-main">
+    <!-- ピン留め投稿エリア -->
+    <section id="pinned-section" class="pinned-section hidden">
+      <h2 class="section-title">注目の投稿</h2>
+      <div id="pinned-container" class="pinned-container"></div>
+    </section>
+
+    <!-- 投稿一覧 -->
+    <section class="posts-section">
+      <h2 class="section-title">
+        みんなの投稿
+        <span id="post-count" class="post-count">0件</span>
+      </h2>
+      <div id="posts-container" class="display-posts-container">
+        <p class="no-posts">まだ投稿がありません<br>スマホからどんどん投稿してください！</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="display-footer">
+    <p>Powered by Claude Code</p>
+    <p id="connection-status" class="connection-status connected">接続中</p>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/display.js"></script>
+</body>
+</html>
